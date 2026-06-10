@@ -1,0 +1,2 @@
+# Empty: every jq test driver and data file matched by BUILD.bazel's inventory
+# patterns is either executed directly or consumed by an executed driver.

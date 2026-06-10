@@ -1,0 +1,24 @@
+module(
+    name = "jq",
+    version = "0.1.0",
+)
+
+bazel_dep(name = "hello_build", version = "0.1.0")
+git_override(
+    module_name = "hello_build",
+    remote = "https://github.com/altdansalt/hello-build.git",
+    commit = "a85d796bd60a0ff3c3d7cd9e65eaf90180fb8bc1",
+)
+
+bazel_dep(name = "rules_cc", version = "0.2.17")
+bazel_dep(name = "rules_shell", version = "0.6.1")
+
+http_archive = use_repo_rule("@bazel_tools//tools/build_defs/repo:http.bzl", "http_archive")
+
+http_archive(
+    name = "jq_src",
+    build_file = "//:jq.BUILD.bazel",
+    sha256 = "2be64e7129cecb11d5906290eba10af694fb9e3e7f9fc208a311dc33ca837eb0",
+    strip_prefix = "jq-1.8.1",
+    url = "https://github.com/jqlang/jq/releases/download/jq-1.8.1/jq-1.8.1.tar.gz",
+)

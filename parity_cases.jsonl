@@ -1,0 +1,6 @@
+{"label":"identity object","args":["."],"stdin":"{\"a\":1,\"b\":[true,null]}\n"}
+{"label":"compact map","args":["-c",".items | map(.id)"],"stdin":"{\"items\":[{\"id\":3},{\"id\":5}]}\n"}
+{"label":"raw output","args":["-r",".name"],"stdin":"{\"name\":\"jq\"}\n"}
+{"label":"null input expression","args":["-n","[range(0;5)]"]}
+{"label":"regex capture uses builtin oniguruma","args":["-c",". | capture(\"(?<word>[a-z]+)-(?<n>[0-9]+)\")"],"stdin":"\"abc-123\"\n"}
+{"label":"module load path","args":["-L","tests/modules","-n","include \"a\"; a"]}

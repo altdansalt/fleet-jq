@@ -1,0 +1,9 @@
+Project: jq
+Version: 1.8.1
+Source: https://github.com/jqlang/jq/releases/download/jq-1.8.1/jq-1.8.1.tar.gz
+Release date checked: 2026-06-10
+Pinned date: 2026-06-10
+SHA256: 2be64e7129cecb11d5906290eba10af694fb9e3e7f9fc208a311dc33ca837eb0
+Archive type: Official GitHub release asset jq-1.8.1.tar.gz, not the generated source-code archive.
+License: MIT-style jq license in COPYING; vendored oniguruma license is included under vendor/oniguruma/COPYING.
+Rationale: jq 1.8.1 is the latest official release identified from jqlang.org/GitHub releases on 2026-06-10. The release tarball ships configure, prebuilt lexer/parser sources, jq.1, tests, decNumber, and vendored oniguruma sources needed for a hermetic autotools-compatible port.

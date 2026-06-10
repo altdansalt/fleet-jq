@@ -1,0 +1,116 @@
+load("@hello_build//tools:autotools.bzl", "configure_make")
+load("@hello_build//tools:contract.bzl", "port_contract_test")
+load("@hello_build//tools:inventory.bzl", "upstream_inventory_test")
+load("@hello_build//tools:parity.bzl", "parity_test")
+load("@rules_shell//shell:sh_test.bzl", "sh_test")
+
+CONFIGURE_ARGS = [
+    "--with-oniguruma=builtin",
+    "--disable-shared",
+    "--enable-static",
+]
+
+WIRED_TESTS = [
+    "tests/mantest",
+    "tests/jqtest",
+    "tests/shtest",
+    "tests/utf8test",
+    "tests/base64test",
+    "tests/uritest",
+    "tests/optionaltest",
+    "tests/onigtest",
+    "tests/manonigtest",
+]
+
+configure_make(
+    name = "legacy_build",
+    srcs = ["@jq_src//:tree"],
+    configure = "@jq_src//:configure",
+    configure_args = CONFIGURE_ARGS,
+    out_binaries = ["jq"],
+)
+
+alias(
+    name = "legacy_binary",
+    actual = ":legacy_build_jq",
+)
+
+sh_test(
+    name = "legacy_test",
+    size = "medium",
+    srcs = ["tests/run_upstream_tests.sh"],
+    args = ["$(rootpath :legacy_binary)"],
+    data = [
+        ":legacy_binary",
+        "@jq_src//:tree",
+    ],
+)
+
+alias(
+    name = "bazel_build",
+    actual = "@jq_src//:jq",
+)
+
+alias(
+    name = "bazel_binary",
+    actual = "@jq_src//:jq",
+)
+
+sh_test(
+    name = "bazel_test",
+    size = "medium",
+    srcs = ["tests/run_upstream_tests.sh"],
+    args = ["$(rootpath :bazel_binary)"],
+    data = [
+        ":bazel_binary",
+        "@jq_src//:tree",
+    ],
+)
+
+sh_test(
+    name = "suite_polarity_test",
+    size = "small",
+    srcs = ["tests/suite_polarity.sh"],
+    data = [
+        "@jq_src//:tree",
+    ],
+)
+
+parity_test(
+    name = "parity_test",
+    size = "medium",
+    bazel_binary = ":bazel_binary",
+    cases_jsonl = "parity_cases.jsonl",
+    data = [
+        "@jq_src//:tree",
+    ],
+    legacy_binary = ":legacy_binary",
+    suite = "tests/run_upstream_tests.sh",
+    suite_bin_env = "JQ",
+)
+
+upstream_inventory_test(
+    name = "upstream_inventory_test",
+    exclusions_file = "upstream_inventory_exclusions.txt",
+    patterns = [
+        "tests/*test",
+        "tests/*.test",
+    ],
+    repo_hint = "jq_src",
+    tree = "@jq_src//:tests_tree",
+    wired = WIRED_TESTS + [
+        "tests/base64.test",
+        "tests/jq.test",
+        "tests/man.test",
+        "tests/manonig.test",
+        "tests/onig.test",
+        "tests/optional.test",
+        "tests/uri.test",
+    ],
+)
+
+port_contract_test(
+    name = "port_contract_test",
+    upstream = "UPSTREAM",
+    repo_name = "jq",
+)
