@@ -38,3 +38,19 @@ No upstream source patches were added. The native build does not model install/p
 ## Residue
 
 The vendored oniguruma standalone sample tests are not modeled as Bazel binary-substitution tests because they validate oniguruma sample programs rather than the jq CLI. If a future port needs library/package parity, the next honest step would be a broader native model for libjq and oniguruma install artifacts.
+
+## Review (Claude, 2026-06-10, adversarial pass)
+
+- No defects found — third consecutive clean review. Verified hands-on:
+  the wired 9 drivers are exactly upstream's configured TESTS list
+  (including the `if WITH_ONIGURUMA` pair, matching the port's
+  `--with-oniguruma=builtin`); the unchanged upstream drivers run via
+  upstream's own `JQ=` mechanism with real inner counts ("19 of 19");
+  both sides report identical 9/9; the vacuous-green guard is present.
+- Known coarseness, already on the hello-build backlog as the count-floor
+  ratchet: the driver counts drivers, not inner tests — an upstream
+  driver that silently ran 0 inner tests would still show PASS.
+- Cosmetic, harvested into the skill: the driver discovers the fetched
+  tree by probing six runfiles layouts plus a find fallback; the clean
+  pattern is passing one `$(rootpath)` anchor file as an argument and
+  deriving the directory.
